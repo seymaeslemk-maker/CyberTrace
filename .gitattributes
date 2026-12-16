@@ -1,0 +1,6 @@
+# Local archive policy only. These rules do not filter git push or past commits.
+/docs/report export-ignore
+/docs/medium_article.md export-ignore
+/docs/2.2 export-ignore
+/docs/2.3.md export-ignore
+/docs/3.2.2 export-ignore

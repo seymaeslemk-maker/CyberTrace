@@ -1,0 +1,487 @@
+{
+  "version": "16.16",
+  "columns": [
+    [
+      "model_runs",
+      "id",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "model_name",
+      "character varying",
+      64,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "dataset_version",
+      "character varying",
+      32,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "dataset_source",
+      "character varying",
+      64,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "train_size",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "test_size",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "accuracy",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "precision_score",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "recall_score",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "f1_score",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "roc_auc",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "confusion_matrix",
+      "jsonb",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "sql_fetch_ms",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "training_duration_ms",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "artifact_path",
+      "character varying",
+      255,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "is_active",
+      "boolean",
+      null,
+      "NO"
+    ],
+    [
+      "model_runs",
+      "trained_at",
+      "timestamp with time zone",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "id",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "failed_login_attempts",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "packet_size_bytes",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "connection_duration_sec",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "unusual_port_access",
+      "smallint",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "data_transfer_kbps",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "request_frequency_per_min",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "unique_dst_ports",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "off_hours_activity",
+      "smallint",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "is_threat",
+      "smallint",
+      null,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "attack_type",
+      "character varying",
+      32,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "dataset_version",
+      "character varying",
+      16,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "split_type",
+      "character varying",
+      10,
+      "NO"
+    ],
+    [
+      "network_logs",
+      "created_at",
+      "timestamp with time zone",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "id",
+      "integer",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "source_ip",
+      "character varying",
+      64,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "destination_ip",
+      "character varying",
+      64,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "prediction_label",
+      "character varying",
+      32,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "is_threat",
+      "boolean",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "threat_probability",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "threat_probability_percent",
+      "double precision",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "risk_level",
+      "character varying",
+      16,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "model_type",
+      "character varying",
+      32,
+      "YES"
+    ],
+    [
+      "threat_events",
+      "explanation_method",
+      "character varying",
+      16,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "base_value",
+      "double precision",
+      null,
+      "YES"
+    ],
+    [
+      "threat_events",
+      "input_features",
+      "json",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "feature_contributions",
+      "json",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "created_at",
+      "timestamp with time zone",
+      null,
+      "NO"
+    ],
+    [
+      "threat_events",
+      "model_run_id",
+      "integer",
+      null,
+      "YES"
+    ],
+    [
+      "threat_events",
+      "source_log_id",
+      "integer",
+      null,
+      "YES"
+    ]
+  ],
+  "constraints": [
+    [
+      "model_runs",
+      "c",
+      "CHECK ((test_size > 0))"
+    ],
+    [
+      "model_runs",
+      "c",
+      "CHECK ((train_size > 0))"
+    ],
+    [
+      "model_runs",
+      "p",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK (((split_type)::text = ANY (ARRAY[('train'::character varying)::text, ('test'::character varying)::text])))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((connection_duration_sec >= (0)::double precision))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((data_transfer_kbps >= (0)::double precision))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((failed_login_attempts >= 0))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((is_threat = ANY (ARRAY[0, 1])))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((off_hours_activity = ANY (ARRAY[0, 1])))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((packet_size_bytes >= (0)::double precision))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((request_frequency_per_min >= (0)::double precision))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((unique_dst_ports >= 0))"
+    ],
+    [
+      "network_logs",
+      "c",
+      "CHECK ((unusual_port_access = ANY (ARRAY[0, 1])))"
+    ],
+    [
+      "network_logs",
+      "p",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "threat_events",
+      "f",
+      "FOREIGN KEY (model_run_id) REFERENCES model_runs(id) ON DELETE SET NULL"
+    ],
+    [
+      "threat_events",
+      "f",
+      "FOREIGN KEY (source_log_id) REFERENCES network_logs(id) ON DELETE SET NULL"
+    ],
+    [
+      "threat_events",
+      "p",
+      "PRIMARY KEY (id)"
+    ]
+  ],
+  "indexes": [
+    [
+      "ix_model_runs_active_trained",
+      "CREATE INDEX ix_model_runs_active_trained ON public.model_runs USING btree (is_active, trained_at)"
+    ],
+    [
+      "ix_model_runs_is_active",
+      "CREATE INDEX ix_model_runs_is_active ON public.model_runs USING btree (is_active)"
+    ],
+    [
+      "ix_model_runs_trained_at",
+      "CREATE INDEX ix_model_runs_trained_at ON public.model_runs USING btree (trained_at)"
+    ],
+    [
+      "ix_network_logs_is_threat",
+      "CREATE INDEX ix_network_logs_is_threat ON public.network_logs USING btree (is_threat)"
+    ],
+    [
+      "ix_network_logs_split_threat",
+      "CREATE INDEX ix_network_logs_split_threat ON public.network_logs USING btree (split_type, is_threat)"
+    ],
+    [
+      "ix_network_logs_split_type",
+      "CREATE INDEX ix_network_logs_split_type ON public.network_logs USING btree (split_type)"
+    ],
+    [
+      "ix_threat_events_created_at",
+      "CREATE INDEX ix_threat_events_created_at ON public.threat_events USING btree (created_at)"
+    ],
+    [
+      "ix_threat_events_is_threat",
+      "CREATE INDEX ix_threat_events_is_threat ON public.threat_events USING btree (is_threat)"
+    ],
+    [
+      "ix_threat_events_model_run_id",
+      "CREATE INDEX ix_threat_events_model_run_id ON public.threat_events USING btree (model_run_id)"
+    ],
+    [
+      "ix_threat_events_prediction_label",
+      "CREATE INDEX ix_threat_events_prediction_label ON public.threat_events USING btree (prediction_label)"
+    ],
+    [
+      "ix_threat_events_risk_level",
+      "CREATE INDEX ix_threat_events_risk_level ON public.threat_events USING btree (risk_level)"
+    ],
+    [
+      "ix_threat_events_source_ip",
+      "CREATE INDEX ix_threat_events_source_ip ON public.threat_events USING btree (source_ip)"
+    ],
+    [
+      "ix_threat_events_source_log_id",
+      "CREATE INDEX ix_threat_events_source_log_id ON public.threat_events USING btree (source_log_id)"
+    ],
+    [
+      "model_runs_pkey",
+      "CREATE UNIQUE INDEX model_runs_pkey ON public.model_runs USING btree (id)"
+    ],
+    [
+      "network_logs_pkey",
+      "CREATE UNIQUE INDEX network_logs_pkey ON public.network_logs USING btree (id)"
+    ],
+    [
+      "threat_events_pkey",
+      "CREATE UNIQUE INDEX threat_events_pkey ON public.threat_events USING btree (id)"
+    ]
+  ]
+}

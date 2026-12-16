@@ -1,0 +1,426 @@
+{
+  "info": {
+    "name": "CyberTrace • V2 doğrulaması",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Yalnızca izole V2 ortamında sırasıyla Runner ile çalıştırın. Üç analiz kaydı ekler. Oturum çerezlerini otomatik saklayın."
+  },
+  "item": [
+    {
+      "name": "01 Sağlık",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.status===\"ok\" && d.database===\"ok\" && d.ml_model_ready)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Giriş",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.authenticated && d.username===pm.environment.get(\"username\") && d.csrf_token)).to.be.true; });",
+              "pm.variables.set(\"csrf\",d.csrf_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Oturum",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.authenticated && d.csrf_token===pm.variables.get(\"csrf\"))).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Model performansı",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/model/metrics",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.active_version===\"v2\" && d.is_active && d.comparison.v2.accuracy===d.accuracy && d.test_size===d.confusion_matrix.flat().reduce((a,b)=>a+b,0) && d.train_size+d.test_size===d.distribution.normal+d.distribution.threat && [\"accuracy\",\"precision\",\"recall\",\"f1_score\",\"roc_auc\"].every(k=>d[k]>=0 && d[k]<=1))).to.be.true; });",
+              "pm.variables.set(\"runId\",d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 CSRF eksik",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/predict",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"failed_login_attempts\": 0,\n    \"packet_size_bytes\": 510,\n    \"connection_duration_sec\": 18.25,\n    \"unusual_port_access\": 0,\n    \"data_transfer_kbps\": 95.5,\n    \"request_frequency_per_min\": 14,\n    \"unique_dst_ports\": 2,\n    \"off_hours_activity\": 0\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.error)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Normal trafik · SHAP",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/predict",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"failed_login_attempts\": 0,\n    \"packet_size_bytes\": 510,\n    \"connection_duration_sec\": 18.25,\n    \"unusual_port_access\": 0,\n    \"data_transfer_kbps\": 95.5,\n    \"request_frequency_per_min\": 14,\n    \"unique_dst_ports\": 2,\n    \"off_hours_activity\": 0\n  },\n  \"explanation_method\": \"shap\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.prediction===\"benign\" && d.model_run_id===pm.variables.get(\"runId\") && d.source_log_id===null && d.feature_contributions.length===8 && d.feature_contributions.every(c=>typeof c.shap_value===\"number\"))).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Tehdit örneği · LIME",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/predict",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"failed_login_attempts\": 18,\n    \"packet_size_bytes\": 340,\n    \"connection_duration_sec\": 3.5,\n    \"unusual_port_access\": 1,\n    \"data_transfer_kbps\": 210,\n    \"request_frequency_per_min\": 145,\n    \"unique_dst_ports\": 2,\n    \"off_hours_activity\": 1\n  },\n  \"explanation_method\": \"lime\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.prediction===\"threat\" && d.model_run_id===pm.variables.get(\"runId\") && d.feature_contributions.length===8 && d.feature_contributions.every(c=>typeof c.lime_weight===\"number\"))).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 PostgreSQL örnekleri",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/network-logs",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.items.length>0 && Object.keys(d.items[0].features).length===8 && !(\"is_threat\" in d.items[0].features))).to.be.true; });",
+              "pm.variables.set(\"sourceId\",d.items[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Seçilen satırı analiz et",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/network-logs/{{sourceId}}/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"explanation_method\": \"shap\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.source_log_id===pm.variables.get(\"sourceId\") && d.model_run_id===pm.variables.get(\"runId\") && d.explanation_method===\"shap\")).to.be.true; });",
+              "pm.variables.set(\"eventId\",d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Geçmiş",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/logs?page=1&per_page=10",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.items.some(e=>e.id===pm.variables.get(\"eventId\")) && d.summary.total_events>=3)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Kayıt detayı",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/logs/{{eventId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.id===pm.variables.get(\"eventId\") && d.source_log_id===pm.variables.get(\"sourceId\"))).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Geçersiz özellik",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/predict",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"failed_login_attempts\": -1,\n    \"packet_size_bytes\": 510,\n    \"connection_duration_sec\": 18.25,\n    \"unusual_port_access\": 0,\n    \"data_transfer_kbps\": 95.5,\n    \"request_frequency_per_min\": 14,\n    \"unique_dst_ports\": 2,\n    \"off_hours_activity\": 0\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.error && d.details)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Çıkış",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.authenticated===false && d.message)).to.be.true; });",
+              "[\"csrf\",\"eventId\",\"sourceId\",\"runId\"].forEach(k=>pm.variables.unset(k));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Yetkisiz erişim",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/model/metrics",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "const d = pm.response.json();",
+              "pm.test(\"Yanıt alanları\", () => { pm.expect(Boolean(d.error)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

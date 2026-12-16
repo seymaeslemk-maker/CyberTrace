@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1089" viewBox="0 0 1540 1089" font-family="Arial, sans-serif"><title>PostgreSQL kaydından analiz • sıra diyagramı</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#59778c"/></marker></defs>
+<rect x="0" y="0" width="1540" height="1089" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="42" y="32" width="7" height="69" rx="2" fill="#006f6c" stroke="#006f6c" stroke-width="1.5"/>
+<text x="66" y="48" font-size="17" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="0">CYBERTRACE   /   ŞEKİL 05</text>
+<text x="66" y="92" font-size="35" font-weight="700" text-anchor="start" fill="#112f49" data-limit="1435">PostgreSQL kaydından analiz • sıra diyagramı</text>
+<text x="43" y="133" font-size="19" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1460">Başarılı senaryo   /   Zaman aşağı doğru ilerler. Düz çizgi istek, kesikli çizgi yanıttır.</text>
+<rect x="24.0" y="167" width="194" height="75" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="121.0" y="199.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="180">Kullanıcı</text>
+<text x="121.0" y="225.5" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="182">Analist</text>
+<polyline points="121,242 121,990" fill="none" stroke="#b7cad6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5" />
+<rect x="300.0" y="167" width="246" height="75" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="423.0" y="199.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="232">React</text>
+<text x="423.0" y="225.5" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="234">Tarayıcı</text>
+<polyline points="423,242 423,990" fill="none" stroke="#b7cad6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5" />
+<rect x="647.0" y="167" width="246" height="75" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="770.0" y="199.5" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="232">Flask API</text>
+<text x="770.0" y="225.5" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="234">Backend</text>
+<polyline points="770,242 770,990" fill="none" stroke="#b7cad6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5" />
+<rect x="997.0" y="167" width="246" height="75" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="1120.0" y="199.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="232">Model servisi</text>
+<text x="1120.0" y="225.5" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="234">Backend içi çağrı</text>
+<polyline points="1120,242 1120,990" fill="none" stroke="#b7cad6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5" />
+<rect x="1318.0" y="167" width="194" height="75" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="1415.0" y="199.5" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="180">PostgreSQL</text>
+<text x="1415.0" y="225.5" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="182">Veritabanı</text>
+<polyline points="1415,242 1415,990" fill="none" stroke="#b7cad6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5" />
+<text x="272.0" y="269" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="292">Giriş bilgilerini gir</text>
+<polyline points="121,278 423,278" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="274" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">01</text>
+<text x="596.5" y="304" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="337">POST /api/auth/login</text>
+<polyline points="423,313 770,313" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="309" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">02</text>
+<text x="596.5" y="339" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="337">200 • Çerez ve CSRF</text>
+<polyline points="770,348 423,348" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="344" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">03</text>
+<text x="596.5" y="374" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="337">GET /api/network-logs</text>
+<polyline points="423,383 770,383" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="379" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">04</text>
+<rect x="820.5" y="391" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="409" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="635">SELECT • V2 test örnekleri, en çok 30 satır</text>
+<polyline points="770,418 1415,418" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="414" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">05</text>
+<rect x="820.5" y="426" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="444" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="635">Kimlikler ve ağ verileri</text>
+<polyline points="1415,453 770,453" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="449" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">06</text>
+<text x="596.5" y="479" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="337">200 • Kimlik ve sekiz özellik</text>
+<polyline points="770,488 423,488" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="484" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">07</text>
+<text x="272.0" y="514" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="292">Örnek ve yöntem seç</text>
+<polyline points="121,523 423,523" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="519" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">08</text>
+<text x="596.5" y="549" font-size="16.5" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="337">POST /api/network-logs/{log_id}/analyze</text>
+<polyline points="423,558 770,558" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="554" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">09</text>
+<rect x="820.5" y="566" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="584" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="635">Oturum ve CSRF kontrolü sonrası SELECT • id = log_id</text>
+<polyline points="770,593 1415,593" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="589" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">10</text>
+<rect x="820.5" y="601" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="619" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="635">Kaynak satırı • API sekiz özelliği ayırır</text>
+<polyline points="1415,628 770,628" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="624" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">11</text>
+<text x="945.0" y="654" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="340">Doğrulanmış özellikler ve yöntem</text>
+<polyline points="770,663 1120,663" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="659" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">12</text>
+<text x="945.0" y="689" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="340">V2 skoru, risk ve açıklama</text>
+<polyline points="1120,698 770,698" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="694" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">13</text>
+<rect x="820.5" y="706" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="724" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="635">INSERT threat_events • source_log_id, model_run_id → COMMIT</text>
+<polyline points="770,733 1415,733" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="729" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">14</text>
+<rect x="820.5" y="741" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="759" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="635">Kayıt onayı ve analiz kimliği</text>
+<polyline points="1415,768 770,768" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="764" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">15</text>
+<text x="596.5" y="794" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="337">201 • Kaydedilmiş analiz</text>
+<polyline points="770,803 423,803" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="799" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">16</text>
+<text x="272.0" y="829" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="292">Sonuç ve açıklama</text>
+<polyline points="423,838 121,838" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="834" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">17</text>
+<text x="596.5" y="864" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="337">GET /api/logs • Geçmişi yenile</text>
+<polyline points="423,873 770,873" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="869" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">18</text>
+<rect x="820.5" y="881" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="899" font-size="18" font-weight="400" text-anchor="middle" fill="#112f49" data-limit="635">SELECT • Sayfalı analizler ve özet sayıları</text>
+<polyline points="770,908 1415,908" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="43" y="904" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">19</text>
+<rect x="820.5" y="916" width="544" height="23" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1092.5" y="934" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="635">Kayıtlar ve özet</text>
+<polyline points="1415,943 770,943" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="939" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">20</text>
+<text x="596.5" y="969" font-size="18" font-weight="400" text-anchor="middle" fill="#006f6c" data-limit="337">200 • Güncel geçmiş</text>
+<polyline points="770,978 423,978" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" stroke-dasharray="7 5" />
+<text x="43" y="974" font-size="15" font-weight="700" text-anchor="middle" fill="#405b71" data-limit="0">21</text>
+<polyline points="42,1023 1498,1023" fill="none" stroke="#c9d9e2" stroke-width="2.2" stroke-linejoin="round" />
+<text x="42" y="1057" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1456">HTTP trafiği Nginx ve Gunicorn üzerinden geçer. Model çağrısı yereldir. Girişteki diğer ekran sorguları gösterilmemiştir.</text>
+</svg>

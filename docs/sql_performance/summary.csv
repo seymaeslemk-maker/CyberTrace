@@ -1,0 +1,25 @@
+key,rows,plan_median,plan_mean,exec_median,exec_mean,scans
+base-plain-Q1,4000,0.009,0.0092,1.1785,1.172,Seq Scan network_logs
+base-plain-Q2,1000,0.008,0.00895,0.5535,0.553,Seq Scan network_logs
+base-plain-Q3,2,0.009,0.0093,0.642,0.63985,Seq Scan network_logs
+base-plain-Q4,1,0.0095,0.011,0.0105,0.01045,Seq Scan threat_events
+base-plain-Q5,3,0.0235,0.02515,0.3845,0.39075,Seq Scan model_runs / Seq Scan network_logs / Seq Scan threat_events
+base-plain-Q6,1,0.007,0.0067,0.003,0.00355,Seq Scan model_runs
+base-indexed-Q1,4000,0.015,0.0152,0.6835,0.6931,Index Scan network_logs_pkey
+base-indexed-Q2,1000,0.016,0.016,0.3145,0.32155,Bitmap Heap Scan network_logs / Bitmap Index Scan ix_network_logs_split_type
+base-indexed-Q3,2,0.013,0.0144,0.6385,0.6428,Seq Scan network_logs
+base-indexed-Q4,1,0.023,0.0225,0.012,0.01425,Seq Scan threat_events
+base-indexed-Q5,3,0.048,0.04985,0.037,0.0403,Index Scan network_logs_pkey / Seq Scan model_runs / Seq Scan threat_events
+base-indexed-Q6,1,0.012,0.0115,0.003,0.00355,Seq Scan model_runs
+scale-plain-Q1,40000,0.009,0.0106,13.519,13.60925,Seq Scan network_logs
+scale-plain-Q2,10000,0.011,0.0124,5.118,5.089,Seq Scan network_logs
+scale-plain-Q3,2,0.012,0.0117,6.0505,6.06925,Seq Scan network_logs
+scale-plain-Q4,10,0.014,0.01555,5.214,5.2596,Seq Scan threat_events
+scale-plain-Q5,30000,0.034,0.0364,23.0935,23.5157,Seq Scan model_runs / Seq Scan network_logs / Seq Scan threat_events
+scale-plain-Q6,1,0.0115,0.01355,0.004,0.0051,Seq Scan model_runs
+scale-indexed-Q1,40000,0.017,0.01735,6.3755,6.4666,Index Scan network_logs_pkey
+scale-indexed-Q2,10000,0.016,0.0161,2.7985,2.8659,Bitmap Heap Scan network_logs / Bitmap Index Scan ix_network_logs_split_type
+scale-indexed-Q3,2,0.013,0.01395,5.919,5.96355,Seq Scan network_logs
+scale-indexed-Q4,10,0.026,0.02615,0.1705,0.174,Index Scan ix_threat_events_risk_level
+scale-indexed-Q5,30000,0.0955,0.09815,22.327,22.5298,Seq Scan model_runs / Seq Scan network_logs / Seq Scan threat_events
+scale-indexed-Q6,1,0.02,0.0203,0.005,0.00475,Seq Scan model_runs

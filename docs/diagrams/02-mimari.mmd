@@ -1,0 +1,25 @@
+flowchart TB
+    U([Kullanıcı]) --> R["Tarayıcıda React"]
+    U --> S["Swagger UI /apidocs/"]
+    P["Postman"] -->|HTTP /api/| N
+    R -->|"HTTP 127.0.0.1:5173 → 80"| N
+    S -->|HTTP| N
+    subgraph NET["Tek makine • Docker Compose • cybertrace-net"]
+        subgraph FRONT["frontend"]
+            N["Nginx :80 • statik dosyalar ve ters vekil"]
+        end
+        subgraph BACK["backend • ana makine 127.0.0.1:5001"]
+            G["Gunicorn :5000"] -->|WSGI| F["Flask REST API • oturum, CSRF ve istek sınırı"]
+            F --> M["MLService"] --> V["Random Forest V2 • SHAP veya LIME"]
+            F --> Q["SQLAlchemy ve psycopg2"]
+            B["Başlangıç • şema ve model hazırlığı"] --> Q
+        end
+        subgraph DB["db • ana makine 127.0.0.1:5434"]
+            D["PostgreSQL 16 :5432"]
+        end
+        N -->|"HTTP backend:5000"| G
+        Q -->|"PostgreSQL / TCP db:5432"| D
+    end
+    D --> H[("postgres_data")]
+    V --> A[("model_data")]
+    B --> A

@@ -1,0 +1,633 @@
+{
+  "run": {
+    "model_type": "random_forest",
+    "dataset_version": "v2",
+    "dataset_source": "postgresql:network_logs",
+    "n_samples": 5000,
+    "train_size": 4000,
+    "test_size": 1000,
+    "feature_columns": [
+      "failed_login_attempts",
+      "packet_size_bytes",
+      "connection_duration_sec",
+      "unusual_port_access",
+      "data_transfer_kbps",
+      "request_frequency_per_min",
+      "unique_dst_ports",
+      "off_hours_activity"
+    ],
+    "feature_labels": {
+      "failed_login_attempts": "Başarısız Giriş Denemeleri",
+      "packet_size_bytes": "Ortalama Paket Boyutu (Byte)",
+      "connection_duration_sec": "Bağlantı Süresi (sn)",
+      "unusual_port_access": "Sıra Dışı Port Erişimi",
+      "data_transfer_kbps": "Veri Transfer Hızı (kbps)",
+      "request_frequency_per_min": "İstek Sıklığı (istek/dk)",
+      "unique_dst_ports": "Benzersiz Hedef Port Sayısı",
+      "off_hours_activity": "Mesai Dışı Aktivite"
+    },
+    "metrics": {
+      "accuracy": 0.947,
+      "precision": 0.9091,
+      "recall": 0.9429,
+      "f1_score": 0.9257,
+      "roc_auc": 0.992,
+      "confusion_matrix": [
+        [
+          617,
+          33
+        ],
+        [
+          20,
+          330
+        ]
+      ],
+      "sql_fetch_ms": 7.256,
+      "training_duration_ms": 168.181
+    },
+    "artifact_path": "/app/ml_model/artifacts/v2_candidate/threat_model_v2.joblib",
+    "trained_at": "2026-12-15T12:05:20.106273+00:00",
+    "model_run_id": 1,
+    "is_active": false,
+    "fetch_stats": {
+      "sql_fetch_ms": 7.256,
+      "train_count": 4000,
+      "test_count": 1000,
+      "cross_split_duplicate_features": 0,
+      "sql_query": "SELECT\n    failed_login_attempts,\n    packet_size_bytes,\n    connection_duration_sec,\n    unusual_port_access,\n    data_transfer_kbps,\n    request_frequency_per_min,\n    unique_dst_ports,\n    off_hours_activity,\n    is_threat\nFROM network_logs\nWHERE dataset_version = :dataset_version AND split_type = :split_type\nORDER BY id ASC"
+    },
+    "random_state": 42,
+    "sha256": null
+  },
+  "counts": [
+    {
+      "split_type": "test",
+      "attack_type": "benign",
+      "is_threat": 0,
+      "n": 650
+    },
+    {
+      "split_type": "test",
+      "attack_type": "brute_force",
+      "is_threat": 1,
+      "n": 107
+    },
+    {
+      "split_type": "test",
+      "attack_type": "data_exfiltration",
+      "is_threat": 1,
+      "n": 118
+    },
+    {
+      "split_type": "test",
+      "attack_type": "recon_or_flood",
+      "is_threat": 1,
+      "n": 125
+    },
+    {
+      "split_type": "train",
+      "attack_type": "benign",
+      "is_threat": 0,
+      "n": 2600
+    },
+    {
+      "split_type": "train",
+      "attack_type": "brute_force",
+      "is_threat": 1,
+      "n": 488
+    },
+    {
+      "split_type": "train",
+      "attack_type": "data_exfiltration",
+      "is_threat": 1,
+      "n": 461
+    },
+    {
+      "split_type": "train",
+      "attack_type": "recon_or_flood",
+      "is_threat": 1,
+      "n": 451
+    }
+  ],
+  "counts_sql": "SELECT split_type, attack_type, is_threat, count(*) AS n\nFROM network_logs WHERE dataset_version = 'v2'\nGROUP BY split_type, attack_type, is_threat ORDER BY split_type, attack_type",
+  "comparison": {
+    "V1": {
+      "accuracy": 0.828,
+      "precision": 0.6752,
+      "recall": 0.98,
+      "f1_score": 0.7995,
+      "roc_auc": 0.9548,
+      "confusion_matrix": [
+        [
+          485,
+          165
+        ],
+        [
+          7,
+          343
+        ]
+      ]
+    },
+    "V2": {
+      "accuracy": 0.947,
+      "precision": 0.9091,
+      "recall": 0.9429,
+      "f1_score": 0.9257,
+      "roc_auc": 0.992,
+      "confusion_matrix": [
+        [
+          617,
+          33
+        ],
+        [
+          20,
+          330
+        ]
+      ]
+    }
+  },
+  "v1_original": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0
+  },
+  "overlap": {
+    "V1": {
+      "0": {
+        "off_hours": 370,
+        "transfer_ge_2000": 0,
+        "ports_ge_9": 0,
+        "failed_ge_5": 0
+      },
+      "1": {
+        "off_hours": 1157,
+        "transfer_ge_2000": 610,
+        "ports_ge_9": 585,
+        "failed_ge_5": 612
+      }
+    },
+    "V2": {
+      "0": {
+        "off_hours": 922,
+        "transfer_ge_2000": 289,
+        "ports_ge_9": 17,
+        "failed_ge_5": 47
+      },
+      "1": {
+        "off_hours": 1100,
+        "transfer_ge_2000": 558,
+        "ports_ge_9": 550,
+        "failed_ge_5": 569
+      }
+    }
+  },
+  "cases": {
+    "Normal": {
+      "features": {
+        "failed_login_attempts": 0.0,
+        "packet_size_bytes": 722.4,
+        "connection_duration_sec": 11.51,
+        "unusual_port_access": 0.0,
+        "data_transfer_kbps": 176.19,
+        "request_frequency_per_min": 16.78,
+        "unique_dst_ports": 6.0,
+        "off_hours_activity": 0.0
+      },
+      "label": 0,
+      "score": 0.0,
+      "base": 0.4992453982222078,
+      "error": 6.5503158452884236e-15,
+      "shap": [
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 0,
+          "shap_value": -0.1125,
+          "impact_percent": 22.53,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 16.78,
+          "shap_value": -0.106198,
+          "impact_percent": 21.27,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 722.4,
+          "shap_value": -0.079453,
+          "impact_percent": 15.91,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 176.19,
+          "shap_value": -0.059791,
+          "impact_percent": 11.98,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 6,
+          "shap_value": -0.04833,
+          "impact_percent": 9.68,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 0,
+          "shap_value": -0.043757,
+          "impact_percent": 8.76,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 11.51,
+          "shap_value": -0.035193,
+          "impact_percent": 7.05,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 0,
+          "shap_value": -0.014023,
+          "impact_percent": 2.81,
+          "direction": "decreases_threat"
+        }
+      ],
+      "lime": [
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 6,
+          "lime_weight": 0.238795,
+          "impact_percent": 34.0,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 0,
+          "lime_weight": -0.147798,
+          "impact_percent": 21.04,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 16.78,
+          "lime_weight": -0.103476,
+          "impact_percent": 14.73,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 0,
+          "lime_weight": -0.074743,
+          "impact_percent": 10.64,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 176.19,
+          "lime_weight": -0.073786,
+          "impact_percent": 10.51,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 722.4,
+          "lime_weight": -0.051909,
+          "impact_percent": 7.39,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 0,
+          "lime_weight": -0.010506,
+          "impact_percent": 1.5,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 11.51,
+          "lime_weight": -0.001351,
+          "impact_percent": 0.19,
+          "direction": "decreases_threat"
+        }
+      ]
+    },
+    "Şüpheli": {
+      "features": {
+        "failed_login_attempts": 3.0,
+        "packet_size_bytes": 74.44,
+        "connection_duration_sec": 2.46,
+        "unusual_port_access": 1.0,
+        "data_transfer_kbps": 187.66,
+        "request_frequency_per_min": 233.16,
+        "unique_dst_ports": 23.0,
+        "off_hours_activity": 1.0
+      },
+      "label": 1,
+      "score": 1.0,
+      "base": 0.4992453982222078,
+      "error": 8.43769498715119e-15,
+      "shap": [
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 233.16,
+          "shap_value": 0.175575,
+          "impact_percent": 30.26,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 23,
+          "shap_value": 0.114455,
+          "impact_percent": 19.72,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 2.46,
+          "shap_value": 0.074039,
+          "impact_percent": 12.76,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 3,
+          "shap_value": 0.061607,
+          "impact_percent": 10.62,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 1,
+          "shap_value": 0.058478,
+          "impact_percent": 10.08,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 74.44,
+          "shap_value": 0.045054,
+          "impact_percent": 7.76,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 187.66,
+          "shap_value": -0.039769,
+          "impact_percent": 6.85,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 1,
+          "shap_value": 0.011317,
+          "impact_percent": 1.95,
+          "direction": "increases_threat"
+        }
+      ],
+      "lime": [
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 233.16,
+          "lime_weight": 0.223752,
+          "impact_percent": 29.15,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 23,
+          "lime_weight": 0.222069,
+          "impact_percent": 28.93,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 187.66,
+          "lime_weight": -0.086859,
+          "impact_percent": 11.32,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 1,
+          "lime_weight": 0.083334,
+          "impact_percent": 10.86,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 2.46,
+          "lime_weight": 0.072064,
+          "impact_percent": 9.39,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 74.44,
+          "lime_weight": 0.063561,
+          "impact_percent": 8.28,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 3,
+          "lime_weight": 0.015289,
+          "impact_percent": 1.99,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 1,
+          "lime_weight": 0.000609,
+          "impact_percent": 0.08,
+          "direction": "increases_threat"
+        }
+      ]
+    },
+    "Sınır": {
+      "features": {
+        "failed_login_attempts": 0.0,
+        "packet_size_bytes": 1433.57,
+        "connection_duration_sec": 390.74,
+        "unusual_port_access": 1.0,
+        "data_transfer_kbps": 2477.36,
+        "request_frequency_per_min": 32.52,
+        "unique_dst_ports": 4.0,
+        "off_hours_activity": 1.0
+      },
+      "label": 0,
+      "score": 0.5017557830441993,
+      "base": 0.4992453982222078,
+      "error": 7.438494264988549e-15,
+      "shap": [
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 0,
+          "shap_value": -0.167882,
+          "impact_percent": 29.33,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 1,
+          "shap_value": 0.141548,
+          "impact_percent": 24.73,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 1,
+          "shap_value": 0.085545,
+          "impact_percent": 14.94,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 32.52,
+          "shap_value": -0.079152,
+          "impact_percent": 13.83,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 390.74,
+          "shap_value": 0.049409,
+          "impact_percent": 8.63,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 4,
+          "shap_value": -0.035026,
+          "impact_percent": 6.12,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 2477.36,
+          "shap_value": 0.010953,
+          "impact_percent": 1.91,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 1433.57,
+          "shap_value": -0.002885,
+          "impact_percent": 0.5,
+          "direction": "decreases_threat"
+        }
+      ],
+      "lime": [
+        {
+          "feature": "data_transfer_kbps",
+          "label": "Veri Transfer Hızı (kbps)",
+          "value": 2477.36,
+          "lime_weight": 0.222399,
+          "impact_percent": 34.52,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "failed_login_attempts",
+          "label": "Başarısız Giriş Denemeleri",
+          "value": 0,
+          "lime_weight": -0.170069,
+          "impact_percent": 26.4,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "request_frequency_per_min",
+          "label": "İstek Sıklığı (istek/dk)",
+          "value": 32.52,
+          "lime_weight": -0.104236,
+          "impact_percent": 16.18,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "unusual_port_access",
+          "label": "Sıra Dışı Port Erişimi",
+          "value": 1,
+          "lime_weight": 0.064689,
+          "impact_percent": 10.04,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "unique_dst_ports",
+          "label": "Benzersiz Hedef Port Sayısı",
+          "value": 4,
+          "lime_weight": -0.062097,
+          "impact_percent": 9.64,
+          "direction": "decreases_threat"
+        },
+        {
+          "feature": "connection_duration_sec",
+          "label": "Bağlantı Süresi (sn)",
+          "value": 390.74,
+          "lime_weight": 0.012176,
+          "impact_percent": 1.89,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "off_hours_activity",
+          "label": "Mesai Dışı Aktivite",
+          "value": 1,
+          "lime_weight": 0.006813,
+          "impact_percent": 1.06,
+          "direction": "increases_threat"
+        },
+        {
+          "feature": "packet_size_bytes",
+          "label": "Ortalama Paket Boyutu (Byte)",
+          "value": 1433.57,
+          "lime_weight": -0.001691,
+          "impact_percent": 0.26,
+          "direction": "decreases_threat"
+        }
+      ]
+    }
+  },
+  "v1_csv_test_matches": 0
+}

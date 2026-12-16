@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor U as Kullanıcı
+    participant R as React
+    participant A as Flask API
+    participant M as Model servisi
+    participant P as PostgreSQL
+    U->>R: Giriş bilgilerini gir
+    R->>A: POST /api/auth/login
+    A-->>R: 200 • Çerez ve CSRF
+    R->>A: GET /api/network-logs
+    A->>P: SELECT • V2 test örnekleri, en çok 30 satır
+    P-->>A: Kimlikler ve ağ verileri
+    A-->>R: 200 • Kimlik ve sekiz özellik
+    U->>R: Örnek ve yöntem seç
+    R->>A: POST /api/network-logs/{log_id}/analyze
+    A->>P: Oturum ve CSRF kontrolü sonrası SELECT • id = log_id
+    P-->>A: Kaynak satırı • API sekiz özelliği ayırır
+    A->>M: Doğrulanmış özellikler ve yöntem
+    M-->>A: V2 skoru, risk ve açıklama
+    A->>P: INSERT threat_events • source_log_id, model_run_id → COMMIT
+    P-->>A: Kayıt onayı ve analiz kimliği
+    A-->>R: 201 • Kaydedilmiş analiz
+    R-->>U: Sonuç ve açıklama
+    R->>A: GET /api/logs • Liste ekranı açılınca geçmişi yenile
+    A->>P: SELECT • Sayfalı analizler ve özet sayıları
+    P-->>A: Kayıtlar ve özet
+    A-->>R: 200 • Güncel geçmiş

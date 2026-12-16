@@ -1,0 +1,18 @@
+flowchart TD
+    A["POST /api/auth/login"] -->|Başarılı| B{"Analiz kaynağı"}
+    A -->|Hatalı bilgiler| Z["401"]
+    B -->|Manuel| C["POST /api/predict"]
+    B -->|PostgreSQL| D["GET /api/network-logs • örnek seç"]
+    D --> E["POST /api/network-logs/{log_id}/analyze"]
+    C --> F{"Oturum, CSRF ve istek sınırı uygun mu?"}
+    E --> F
+    F -->|Hayır| X["401 / 403 / 429"]
+    F -->|Evet| G["Manuel veriyi al veya V2 test satırını kimliğiyle oku"]
+    G -->|Kayıt yok| Y["404"]
+    G --> H{"Sekiz özellik ve yöntem geçerli mi?"}
+    H -->|Hayır| M["400"]
+    H -->|Evet| I["Yüklü Random Forest V2 • skor ≥ 0,50 ise tehdit"]
+    I --> J["SHAP veya LIME • skordan risk düzeyi"]
+    J --> K["INSERT threat_events • model_run_id ve isteğe bağlı source_log_id"]
+    K -->|Yazma hatası| R["ROLLBACK • 500"]
+    K -->|COMMIT| L["201 • Sonucu ve kural tabanlı öneriyi göster • Liste açılınca GET /api/logs"]

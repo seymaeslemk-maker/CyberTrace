@@ -1,0 +1,85 @@
+{
+  "requests": {
+    "total": 14,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 28,
+    "pending": 0,
+    "failed": 0
+  },
+  "steps": [
+    {
+      "name": "01 Sağlık",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "02 Giriş",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "03 Oturum",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "04 Model performansı",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "05 CSRF eksik",
+      "code": 403,
+      "passed": 2
+    },
+    {
+      "name": "06 Normal trafik · SHAP",
+      "code": 201,
+      "passed": 2
+    },
+    {
+      "name": "07 Tehdit örneği · LIME",
+      "code": 201,
+      "passed": 2
+    },
+    {
+      "name": "08 PostgreSQL örnekleri",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "09 Seçilen satırı analiz et",
+      "code": 201,
+      "passed": 2
+    },
+    {
+      "name": "10 Geçmiş",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "11 Kayıt detayı",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "12 Geçersiz özellik",
+      "code": 400,
+      "passed": 2
+    },
+    {
+      "name": "13 Çıkış",
+      "code": 200,
+      "passed": 2
+    },
+    {
+      "name": "14 Yetkisiz erişim",
+      "code": 401,
+      "passed": 2
+    }
+  ],
+  "failures": 0
+}

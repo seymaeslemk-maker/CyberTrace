@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188" font-family="Arial, sans-serif"><title>PostgreSQL ilişkisel veri modeli</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#59778c"/></marker></defs>
+<rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="42" y="32" width="7" height="69" rx="2" fill="#006f6c" stroke="#006f6c" stroke-width="1.5"/>
+<text x="66" y="48" font-size="17" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="0">CYBERTRACE   /   ŞEKİL 01</text>
+<text x="66" y="92" font-size="35" font-weight="700" text-anchor="start" fill="#112f49" data-limit="1575">PostgreSQL ilişkisel veri modeli</text>
+<text x="43" y="133" font-size="19" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1600">47 sütun   /   Üç birincil anahtar   /   İki isteğe bağlı yabancı anahtar   /   PostgreSQL tür adları kısaltılmıştır.</text>
+<rect x="36" y="171" width="488" height="738" rx="8" fill="#ffffff" stroke="#c9d9e2" stroke-width="1.5"/>
+<rect x="36" y="171" width="488" height="58" rx="6" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="49" y="208" font-size="25" font-weight="700" text-anchor="start" fill="#ffffff" data-limit="0">network_logs</text>
+<text x="509" y="207" font-size="18" font-weight="400" text-anchor="end" fill="#ffffff" data-limit="0">14 sütun</text>
+<text x="48" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Alan</text>
+<text x="292" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Veri tipi</text>
+<text x="458" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Kural</text>
+<rect x="37" y="265" width="486" height="45" rx="0" fill="#e5f6f2" stroke="none" stroke-width="1.5"/>
+<text x="48" y="294" font-size="18" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="239">id</text>
+<text x="292" y="294" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="513" y="294" font-size="16" font-weight="700" text-anchor="end" fill="#006f6c" data-limit="85">PK NN</text>
+<rect x="37" y="311" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="340" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">failed_login_attempts</text>
+<text x="292" y="340" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="513" y="340" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="357" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="386" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">packet_size_bytes</text>
+<text x="292" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="513" y="386" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="403" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">connection_duration_sec</text>
+<text x="292" y="432" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="513" y="432" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="449" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="478" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">unusual_port_access</text>
+<text x="292" y="478" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">smallint</text>
+<text x="513" y="478" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="495" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="524" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">data_transfer_kbps</text>
+<text x="292" y="524" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="513" y="524" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="541" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="570" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">request_frequency_per_min</text>
+<text x="292" y="570" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="513" y="570" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="587" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="616" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">unique_dst_ports</text>
+<text x="292" y="616" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="513" y="616" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="633" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="662" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">off_hours_activity</text>
+<text x="292" y="662" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">smallint</text>
+<text x="513" y="662" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="679" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">is_threat</text>
+<text x="292" y="708" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">smallint</text>
+<text x="513" y="708" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="725" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="754" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">attack_type</text>
+<text x="292" y="754" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(32)</text>
+<text x="513" y="754" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="771" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="800" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">dataset_version</text>
+<text x="292" y="800" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(16)</text>
+<text x="513" y="800" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="817" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="846" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">split_type</text>
+<text x="292" y="846" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(10)</text>
+<text x="513" y="846" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="37" y="863" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="48" y="892" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">created_at</text>
+<text x="292" y="892" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">timestamptz</text>
+<text x="513" y="892" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="596" y="171" width="488" height="830" rx="8" fill="#ffffff" stroke="#c9d9e2" stroke-width="1.5"/>
+<rect x="596" y="171" width="488" height="58" rx="6" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="609" y="208" font-size="25" font-weight="700" text-anchor="start" fill="#ffffff" data-limit="0">threat_events</text>
+<text x="1069" y="207" font-size="18" font-weight="400" text-anchor="end" fill="#ffffff" data-limit="0">16 sütun</text>
+<text x="608" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Alan</text>
+<text x="852" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Veri tipi</text>
+<text x="1018" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Kural</text>
+<rect x="597" y="265" width="486" height="45" rx="0" fill="#e5f6f2" stroke="none" stroke-width="1.5"/>
+<text x="608" y="294" font-size="18" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="239">id</text>
+<text x="852" y="294" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1073" y="294" font-size="16" font-weight="700" text-anchor="end" fill="#006f6c" data-limit="85">PK NN</text>
+<rect x="597" y="311" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="340" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">source_ip</text>
+<text x="852" y="340" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(64)</text>
+<text x="1073" y="340" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="357" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="386" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">destination_ip</text>
+<text x="852" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(64)</text>
+<text x="1073" y="386" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="403" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">prediction_label</text>
+<text x="852" y="432" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(32)</text>
+<text x="1073" y="432" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="449" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="478" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">is_threat</text>
+<text x="852" y="478" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">boolean</text>
+<text x="1073" y="478" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="495" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="524" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">threat_probability</text>
+<text x="852" y="524" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1073" y="524" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="541" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="570" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">threat_probability_percent</text>
+<text x="852" y="570" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1073" y="570" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="587" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="616" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">risk_level</text>
+<text x="852" y="616" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(16)</text>
+<text x="1073" y="616" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="633" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="662" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">model_type</text>
+<text x="852" y="662" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(32)</text>
+<text x="1073" y="662" font-size="16" font-weight="700" text-anchor="end" fill="#98451c" data-limit="85">NULL</text>
+<rect x="597" y="679" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">explanation_method</text>
+<text x="852" y="708" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(16)</text>
+<text x="1073" y="708" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="725" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="754" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">base_value</text>
+<text x="852" y="754" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1073" y="754" font-size="16" font-weight="700" text-anchor="end" fill="#98451c" data-limit="85">NULL</text>
+<rect x="597" y="771" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="800" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">input_features</text>
+<text x="852" y="800" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">json</text>
+<text x="1073" y="800" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="817" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="608" y="846" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">feature_contributions</text>
+<text x="852" y="846" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">json</text>
+<text x="1073" y="846" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="863" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="608" y="892" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">created_at</text>
+<text x="852" y="892" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">timestamptz</text>
+<text x="1073" y="892" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="597" y="909" width="486" height="45" rx="0" fill="#e5f6f2" stroke="none" stroke-width="1.5"/>
+<text x="608" y="938" font-size="18" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="239">model_run_id</text>
+<text x="852" y="938" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1073" y="938" font-size="16" font-weight="700" text-anchor="end" fill="#006f6c" data-limit="85">FK NULL</text>
+<rect x="597" y="955" width="486" height="45" rx="0" fill="#e5f6f2" stroke="none" stroke-width="1.5"/>
+<text x="608" y="984" font-size="18" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="239">source_log_id</text>
+<text x="852" y="984" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1073" y="984" font-size="16" font-weight="700" text-anchor="end" fill="#006f6c" data-limit="85">FK NULL</text>
+<rect x="1156" y="171" width="488" height="876" rx="8" fill="#ffffff" stroke="#c9d9e2" stroke-width="1.5"/>
+<rect x="1156" y="171" width="488" height="58" rx="6" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="1169" y="208" font-size="25" font-weight="700" text-anchor="start" fill="#ffffff" data-limit="0">model_runs</text>
+<text x="1629" y="207" font-size="18" font-weight="400" text-anchor="end" fill="#ffffff" data-limit="0">17 sütun</text>
+<text x="1168" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Alan</text>
+<text x="1412" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Veri tipi</text>
+<text x="1578" y="254" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">Kural</text>
+<rect x="1157" y="265" width="486" height="45" rx="0" fill="#e5f6f2" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="294" font-size="18" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="239">id</text>
+<text x="1412" y="294" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1633" y="294" font-size="16" font-weight="700" text-anchor="end" fill="#006f6c" data-limit="85">PK NN</text>
+<rect x="1157" y="311" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="340" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">model_name</text>
+<text x="1412" y="340" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(64)</text>
+<text x="1633" y="340" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="357" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="386" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">dataset_version</text>
+<text x="1412" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(32)</text>
+<text x="1633" y="386" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="403" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">dataset_source</text>
+<text x="1412" y="432" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(64)</text>
+<text x="1633" y="432" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="449" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="478" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">train_size</text>
+<text x="1412" y="478" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1633" y="478" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="495" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="524" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">test_size</text>
+<text x="1412" y="524" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">integer</text>
+<text x="1633" y="524" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="541" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="570" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">accuracy</text>
+<text x="1412" y="570" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="570" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="587" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="616" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">precision_score</text>
+<text x="1412" y="616" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="616" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="633" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="662" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">recall_score</text>
+<text x="1412" y="662" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="662" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="679" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">f1_score</text>
+<text x="1412" y="708" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="708" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="725" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="754" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">roc_auc</text>
+<text x="1412" y="754" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="754" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="771" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="800" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">confusion_matrix</text>
+<text x="1412" y="800" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">jsonb</text>
+<text x="1633" y="800" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="817" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="846" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">sql_fetch_ms</text>
+<text x="1412" y="846" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="846" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="863" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="892" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">training_duration_ms</text>
+<text x="1412" y="892" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">float8</text>
+<text x="1633" y="892" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="909" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="938" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">artifact_path</text>
+<text x="1412" y="938" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">varchar(255)</text>
+<text x="1633" y="938" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="955" width="486" height="45" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="984" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">is_active</text>
+<text x="1412" y="984" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">boolean</text>
+<text x="1633" y="984" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<rect x="1157" y="1001" width="486" height="45" rx="0" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="1030" font-size="18" font-weight="400" text-anchor="start" fill="#112f49" data-limit="239">trained_at</text>
+<text x="1412" y="1030" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="129">timestamptz</text>
+<text x="1633" y="1030" font-size="16" font-weight="700" text-anchor="end" fill="#405b71" data-limit="85">NN</text>
+<polyline points="524,288 560,288 560,978 596,978" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" />
+<circle cx="524" cy="288" r="5" fill="#006f6c"/>
+<circle cx="596" cy="978" r="5" fill="#006f6c"/>
+<text x="560" y="271" font-size="18" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">0..1</text>
+<text x="560" y="1007" font-size="18" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">0..N</text>
+<polyline points="1156,288 1120,288 1120,932 1084,932" fill="none" stroke="#006f6c" stroke-width="2.2" stroke-linejoin="round" />
+<circle cx="1156" cy="288" r="5" fill="#006f6c"/>
+<circle cx="1084" cy="932" r="5" fill="#006f6c"/>
+<text x="1120" y="271" font-size="18" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">0..1</text>
+<text x="1120" y="961" font-size="18" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">0..N</text>
+<text x="36" y="962" font-size="18" font-weight="700" text-anchor="start" fill="#112f49" data-limit="0">PK  Birincil anahtar     FK  Yabancı anahtar</text>
+<text x="36" y="993" font-size="18" font-weight="400" text-anchor="start" fill="#405b71" data-limit="0">NN  Zorunlu alan        NULL  Boş kalabilir</text>
+<text x="36" y="1079" font-size="21" font-weight="700" text-anchor="start" fill="#112f49" data-limit="1600">Her analiz en fazla bir ağ örneğine ve bir model eğitimine bağlanır. Bir ağ örneği veya eğitim, sıfır ya da daha fazla analizde kullanılabilir.</text>
+<text x="36" y="1111" font-size="20" font-weight="400" text-anchor="start" fill="#006f6c" data-limit="0">ON DELETE SET NULL  •  Üst kayıt silinirse yalnızca ilgili bağlantı boşalır. Analiz satırı ve kaydedilmiş açıklaması korunur.</text>
+<polyline points="42,1122 1638,1122" fill="none" stroke="#c9d9e2" stroke-width="2.2" stroke-linejoin="round" />
+<text x="42" y="1156" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1596">float8 = double precision     •     timestamptz = timestamp with time zone     •     varchar(n) = character varying(n)     •     Kaynak: PostgreSQL public şeması</text>
+</svg>

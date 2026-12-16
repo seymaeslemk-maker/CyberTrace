@@ -1,0 +1,14 @@
+flowchart TD
+    A["PostgreSQL şemasını hazırla"] --> B["Sentetik V2 üret • tekrarları ayıkla • tabakalı ayrım"]
+    B --> C["network_logs • eksikleri işlemsel olarak ekle"]
+    C --> D{"Model, metadata ve eğitim kaydı birlikte yok mu?"}
+    D -->|Evet| E["SQL • dataset_version = v2 ve split_type = train veya test"]
+    E --> F["Eksik, geçersiz ve ortak satırları kontrol et • hedefi ayır"]
+    F --> G["4.000 eğitim satırı • Random Forest • 200 ağaç"]
+    G --> H["1.000 test satırı • Accuracy, Precision, Recall, F1, ROC-AUC ve hata matrisi"]
+    H --> I["Model ve metadata dosyalarını model_data hacmine yaz"]
+    I --> J["model_runs kaydını oluştur • kimlik ve özeti metadataya ekle"]
+    J --> K{"Dosya, eğitim kaydı ve ortak test tutarlı mı?"}
+    D -->|Hayır| K
+    K -->|Evet| L["V2 etkin • Gunicorn başlar"]
+    K -->|Hayır| X["Başlangıcı durdur"]

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990" font-family="Arial, sans-serif"><title>Tek makinede sistem mimarisi</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#59778c"/></marker></defs>
+<rect x="0" y="0" width="1400" height="990" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="42" y="32" width="7" height="69" rx="2" fill="#006f6c" stroke="#006f6c" stroke-width="1.5"/>
+<text x="66" y="48" font-size="17" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="0">CYBERTRACE   /   ŞEKİL 02</text>
+<text x="66" y="92" font-size="35" font-weight="700" text-anchor="start" fill="#112f49" data-limit="1295">Tek makinede sistem mimarisi</text>
+<text x="43" y="133" font-size="19" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1320">İstemciler yerel HTTP üzerinden erişir. Üç Docker servisi cybertrace-net köprü ağı üzerinden haberleşir.</text>
+<rect x="42" y="167" width="160" height="84" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="122.0" y="204.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="146">Kullanıcı</text>
+<text x="122.0" y="230.0" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="148">Analist</text>
+<rect x="258" y="167" width="365" height="84" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="440.5" y="204.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="351">Tarayıcı • React</text>
+<text x="440.5" y="230.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="353">Form, geçmiş ve performans</text>
+<rect x="650" y="167" width="330" height="84" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="815.0" y="204.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="316">Swagger UI</text>
+<text x="815.0" y="230.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="318">Tarayıcıda /apidocs/</text>
+<rect x="1007" y="167" width="350" height="84" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="1182.0" y="204.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="336">Postman</text>
+<text x="1182.0" y="230.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="338">Oturumlu API istekleri</text>
+<polyline points="202,209 258,209" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="440,251 440,316" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="815,251 815,316" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="1182,251 1182,316" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="627" y="291" font-size="17" font-weight="700" text-anchor="middle" fill="#245788" data-limit="0">HTTP • 127.0.0.1:5173 → 80</text>
+<text x="1000" y="291" font-size="17" font-weight="700" text-anchor="middle" fill="#245788" data-limit="0">HTTP / JSON</text>
+<rect x="42" y="316" width="1315" height="80" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="699.5" y="351.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="1301">frontend  •  Nginx  :80</text>
+<text x="699.5" y="377.0" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="1303">React dosyalarını sunar. /api/ ve Swagger isteklerini backend servisine iletir.</text>
+<polyline points="218,396 218,488" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="236" y="427" font-size="17" font-weight="700" text-anchor="start" fill="#405b71" data-limit="0">HTTP → backend:5000</text>
+<rect x="42" y="448" width="1315" height="245" rx="15" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="1334" y="476" font-size="17" font-weight="700" text-anchor="end" fill="#245788" data-limit="0">backend  •  Docker konteyneri</text>
+<rect x="68" y="488" width="300" height="84" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="218.0" y="525.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="286">Gunicorn  :5000</text>
+<text x="218.0" y="551.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="288">WSGI sunucusu</text>
+<rect x="434" y="488" width="412" height="84" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="640.0" y="525.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="398">Flask REST API</text>
+<text x="640.0" y="551.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="400">Oturum • CSRF • istek sınırı</text>
+<rect x="912" y="488" width="420" height="84" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="1122.0" y="525.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="406">Model servisi</text>
+<text x="1122.0" y="551.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="408">Python içinde MLService</text>
+<polyline points="368,530 434,530" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="846,530 912,530" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="68" y="599" width="300" height="70" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="218.0" y="629.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="286">Başlangıç işlemi</text>
+<text x="218.0" y="655.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="288">Şema ve model hazırlığı</text>
+<rect x="434" y="599" width="412" height="70" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="640.0" y="629.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="398">SQLAlchemy + psycopg2</text>
+<text x="640.0" y="655.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="400">SQL sorguları ve kayıt işlemleri</text>
+<polyline points="368,634 434,634" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="640,572 640,599" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="912" y="599" width="420" height="70" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="1122.0" y="629.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="406">Random Forest V2</text>
+<text x="1122.0" y="655.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="408">Tahmin ve SHAP veya LIME açıklaması</text>
+<polyline points="1122,572 1122,599" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="640,669 640,749" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="625" y="724" font-size="17" font-weight="700" text-anchor="end" fill="#405b71" data-limit="0">PostgreSQL protokolü • TCP → db:5432</text>
+<polyline points="1122,669 1122,749" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="1107" y="724" font-size="17" font-weight="700" text-anchor="end" fill="#405b71" data-limit="0">Dosya erişimi</text>
+<rect x="42" y="749" width="804" height="75" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="444.0" y="781.5" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="790">db  •  PostgreSQL 16  :5432</text>
+<text x="444.0" y="807.5" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="792">network_logs   /   model_runs   /   threat_events</text>
+<polyline points="444,824 444,850" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="42" y="850" width="804" height="55" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="444.0" y="884.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="790">postgres_data   •   Kalıcı veritabanı hacmi</text>
+<rect x="912" y="749" width="420" height="156" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="1122.0" y="822.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="406">model_data</text>
+<text x="1122.0" y="848.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="408">Kalıcı V1 / V2 dosyaları ve metadata</text>
+<polyline points="42,924 1358,924" fill="none" stroke="#c9d9e2" stroke-width="2.2" stroke-linejoin="round" />
+<text x="42" y="958" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="1316">Oklar çağrı veya erişim yönünü gösterir. Yerel ek erişim: API 127.0.0.1:5001 → 5000  •  PostgreSQL 127.0.0.1:5434 → 5432. ML, backend içinde çalışır.</text>
+</svg>

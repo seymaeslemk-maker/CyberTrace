@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1414" viewBox="0 0 1000 1414" font-family="Arial, sans-serif"><title>Modelin eğitim ve hazırlık süreci</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#59778c"/></marker></defs>
+<rect x="0" y="0" width="1000" height="1414" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="42" y="32" width="7" height="69" rx="2" fill="#006f6c" stroke="#006f6c" stroke-width="1.5"/>
+<text x="66" y="48" font-size="17" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="0">CYBERTRACE   /   ŞEKİL 03</text>
+<text x="66" y="92" font-size="35" font-weight="700" text-anchor="start" fill="#112f49" data-limit="895">Modelin eğitim ve hazırlık süreci</text>
+<text x="43" y="133" font-size="19" font-weight="400" text-anchor="start" fill="#405b71" data-limit="920">V2 seçiliyken hazırlık Gunicorn’dan önce çalışır. Tek bir tahmin bu eğitim akışını tetiklemez.</text>
+<rect x="50" y="166" width="560" height="82" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="330.0" y="202.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="546">01   PostgreSQL şemasını hazırla</text>
+<text x="330.0" y="228.0" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="548">Eksik tabloları ve iki ilişkiyi işlemsel olarak kur.</text>
+<polyline points="330,248 330,278" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="278" width="560" height="82" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="330.0" y="314.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="546">02   Sentetik V2 verisini üret</text>
+<text x="330.0" y="340.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">Sekiz özellik • tekrar kontrolü • tabakalı %80 / %20 ayrım</text>
+<polyline points="330,360 330,390" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="390" width="560" height="82" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="330.0" y="426.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="546">03   network_logs tablosuna aktar</text>
+<text x="330.0" y="452.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">Mevcut V2 ile karşılaştır. Yalnızca eksik satırları ekle.</text>
+<polyline points="330,472 330,502" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="502" width="560" height="82" rx="10" fill="#fff2e6" stroke="#e9bf99" stroke-width="1.5"/>
+<text x="330.0" y="538.0" font-size="20" font-weight="700" text-anchor="middle" fill="#98451c" data-limit="546">04   İlk eğitim gerekli mi?</text>
+<text x="330.0" y="564.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">Model, metadata ve eğitim kaydı birlikte yok mu?</text>
+<polyline points="610,543 676,543" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="643" y="529" font-size="16" font-weight="700" text-anchor="middle" fill="#98451c" data-limit="0">Hayır</text>
+<rect x="676" y="502" width="277" height="82" rx="10" fill="#ffffff" stroke="#94b3cd" stroke-width="1.5"/>
+<text x="814.5" y="538.0" font-size="20" font-weight="700" text-anchor="middle" fill="#245788" data-limit="263">Mevcut V2</text>
+<text x="814.5" y="564.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="265">Kayıt ve dosyaları denetle.</text>
+<polyline points="330,584 330,614" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<text x="372" y="605" font-size="16" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">Evet</text>
+<rect x="50" y="614" width="560" height="82" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="330.0" y="650.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="546">05   SQL ile iki kümeyi ayrı oku</text>
+<text x="330.0" y="676.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">dataset_version = v2   •   split_type = train veya test</text>
+<polyline points="330,696 330,726" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="726" width="560" height="82" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="330.0" y="762.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="546">06   Veriyi doğrula ve ön işle</text>
+<text x="330.0" y="788.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">Eksik, geçersiz ve ortak satırları denetle. Hedefi ayır.</text>
+<polyline points="330,808 330,838" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="838" width="560" height="82" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="330.0" y="874.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="546">07   Yalnız eğitim kümesiyle öğren</text>
+<text x="330.0" y="900.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">4.000 örnek • Random Forest • 200 ağaç • tohum 42</text>
+<polyline points="330,920 330,950" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="950" width="560" height="82" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="330.0" y="986.0" font-size="20" font-weight="700" text-anchor="middle" fill="#112f49" data-limit="546">08   Test kümesiyle değerlendir</text>
+<text x="330.0" y="1012.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">1.000 örnek • Accuracy, Precision, Recall, F1, ROC-AUC</text>
+<polyline points="330,1032 330,1062" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="50" y="1062" width="560" height="82" rx="10" fill="#e5f6f2" stroke="#86c8bd" stroke-width="1.5"/>
+<text x="330.0" y="1098.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="546">09   Dosyaları ve model_runs kaydını yaz</text>
+<text x="330.0" y="1124.0" font-size="17" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="548">Model ve metadata → model_data → SQL kaydı → kimlik ve özet</text>
+<polyline points="330,1144 330,1174" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<polyline points="814,584 814,1215 610,1215" fill="none" stroke="#59778c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" />
+<rect x="676" y="166" width="277" height="280" rx="10" fill="#f1f6fa" stroke="#c9d9e2" stroke-width="1.5"/>
+<text x="814" y="205" font-size="19" font-weight="700" text-anchor="middle" fill="#006f6c" data-limit="0">Güvenli başlangıç</text>
+<text x="814" y="244" font-size="18" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="0">Veri çelişkiliyse veya</text>
+<text x="814" y="283" font-size="18" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="0">dosya ile kayıt tutarsızsa</text>
+<text x="814" y="322" font-size="18" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="0">V2 başlangıcı durur.</text>
+<text x="814" y="361" font-size="18" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="0">Geçerli V2 yeniden</text>
+<text x="814" y="400" font-size="18" font-weight="400" text-anchor="middle" fill="#405b71" data-limit="0">eğitilmeden doğrulanır.</text>
+<rect x="50" y="1174" width="560" height="82" rx="10" fill="#112f49" stroke="#112f49" stroke-width="1.5"/>
+<text x="330.0" y="1210.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" data-limit="546">10   V2’yi doğrula ve etkinleştir</text>
+<text x="330.0" y="1236.0" font-size="17" font-weight="400" text-anchor="middle" fill="#ffffff" data-limit="548">SHA-256, ölçümler ve ortak test uyumluysa servisi aç.</text>
+<text x="50" y="1301" font-size="19" font-weight="700" text-anchor="start" fill="#006f6c" data-limit="0">Test etiketi değerlendirmede kullanılır. Girdi matrisi yalnızca sekiz ağ özelliğini içerir.</text>
+<polyline points="42,1348 958,1348" fill="none" stroke="#c9d9e2" stroke-width="2.2" stroke-linejoin="round" />
+<text x="42" y="1382" font-size="17" font-weight="400" text-anchor="start" fill="#405b71" data-limit="916">İlk kurulumda V1 eksikse karşılaştırma ve geri dönüş için ayrıca hazırlanır. V2 eğitim kaynağı PostgreSQL’dir.</text>
+</svg>
